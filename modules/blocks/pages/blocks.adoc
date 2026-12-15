@@ -1,0 +1,50 @@
+= Blocks
+
+## Sidebar
+****
+This is content in a sidebar block.
+This is more content in the sidebar block.
+****
+
+## Examples
+
+====
+This delimiters are used for examples.
+====
+
+## source code or keyboard input
+
+----
+These dlimiters are used for source code or keyboard input displayed as entered.
+----
+
+```
+Used for source code or keyboard input, but will be colorized by the source highligther if enabled on the document
+```
+
+[listing]
+The same as the "----" delimiters, used for source code or keyboard input
+
+[source]
+Source code or keyboard input, will be colorized by the source highlighter if enabled on the document.
+
+
+
+## Quote
+
+[quote],  ____ (4 underscores)
+
+[quote]
+Never do today what you can put off `'til tomorrow.
+
+____
+Never do today what you can put off `'til tomorrow.
+____
+
+## Add a title to a block
+Begin with a dot (.) and immediately be followed by the text of the title. The block title must only occupy a single line and thus cannot be wrapped.
+
+.This is the block title
+```
+This is the source code
+```
