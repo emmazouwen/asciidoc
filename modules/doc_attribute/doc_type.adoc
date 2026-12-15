@@ -1,0 +1,15 @@
+= Document Type
+:author:  
+:description:
+:keywords: 
+
+
+The document type (doctype) declares the expected structure of an AsciiDoc document. AsciiDoc defines a fixed set of document types. The default doctype is ``article``, which provides the foundation structure on which other doctypes build.
+
+## Document types
+
+- Article (``article``): The default doctype. In DocBook, it includes appendix, abstract, glossary, and index sections.
+- Book (``book``): Builds on the article doctype with the additional ability to use a top-level title as part titles, includes the appendix, dedication, preface, bibliography, glossary and index.
+- Man page (``manpage``): Used for producing a roff or HTML-formatted manual page (man page) for Unix and Unix-like operating systems. This doctype instructs the parser to recognize a special document header and section naming conventions for organizing the AsciiDoc content as a man page.
+- Inline (``inline``): There may be cases when you only want to apply inline AsciiDoc formatting to input text without wrapping it in a block element. For example, in the Asciidoclet project (AsciiDoc in Javadoc), only the inline formatting is needed for the text in Javadoc tags.
+
