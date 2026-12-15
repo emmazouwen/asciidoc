@@ -1,0 +1,33 @@
+// this comment line is ignored
+= Document Header: Title, Author, Metadata, Revision, Header reference
+Emma <emma.zouwen@gmail.com>
+:description: The document describes what a document header may include.
+:sectanchors:
+:keywords: any
+:url-repo: https://my-git-repo.com
+
+## Document Title
+A document title is specified using a single equals sign (=), followed by a space, then the title text.
+
+To reference the document title, use the {doctitle} attribute.
+
+For example,
+{doctitle}
+
+## Subtitle
+When the document title contains a colon followed by a space (``: ``), the text after the final colon-space sequence is treated as a subtitle.
+
+To change the title separator, specify the ``separator`` block attribute above the document title 
+
+```
+[separator:: ]
+```
+## Document metadata
+
+----
+:description: any
+:keywords: any
+:<custom_metadata>: any
+
+----
+

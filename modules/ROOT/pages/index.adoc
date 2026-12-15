@@ -1,1 +1,12 @@
+= Welcome to AsciiDoc
 
+
+== About AsciiDoc
+
+AsciiDoc is a lightweight, sematic markup language primarily designed for writing technical documentation. The lanauge can be used to produce a variety of presentation-rich outout formats, all from content encoded in a concise, human-readable, plain text format.
+
+An AsciiDoc processor, for example, Asciidoctor, can parse and comprehend an AsciiDoc source document and convert the parsed document structure into one or more output formats, such as HTML, PDF, EPUB3, man(ual) page, or DocBook. 
+
+== About this documentation
+
+This documentaion is for the AsciiDoc language and does not cover how to set up and use Asciidoctor to process AsciiDoc content. You can find that documentation in the Asciidoctor section of this website.

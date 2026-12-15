@@ -1,0 +1,79 @@
+
+= Unordered Lists
+
+== Basic unordered list
+
+Each unordered list item is marked using an asterisk (`*`) or a hyphen (`-`).
+
+====
+* Unordered list item 1
+* Unordered list item 2
+* Unordered list item 3
+====
+
+====
+- Unordered list item 1
+- Unordered list item 2
+- Unordered list item 3
+====
+
+You can add a title to a list by prefixing the title with a period (`.`).
+
+====
+.Unordered List Item Title
+* Unordered list item 1
+* Unordered list item 2
+* Unordered list item 3
+====
+
+=== Nested unordered list
+
+To nest an item, just add another asterisk (`*`) or hyphen (`-`).
+
+====
+* Unordered list item 1
+** List item 1.1
+** List item 1.2
+*** List item 1.2.1
+* Unordered list item 2
+* Unordered list item 3
+====
+
+== Markers
+
+When rendered, an unordered list item is designated by a leading marker (bullet). This marker can be controlled using the list style. If no marker is specified, a default marker will be selected by the renderer.
+
+By default, AsciiDoc assumes that the first three levels of an unordered list will be styled using the markers disc, circle, and squared when rendered: the marker for the first level is a disc (filled circle), the second level is a circle (outline), and the third level is a square (filled). 
+
+AsciiDoc offers numerous marker styles for lists. The list marker can be specified using the list's block style.
+
+The unordered list marker can be set using any of the following block styles:
+
+* `square`
+* `circle`
+* `disc`
+* `none` or `no-bullet` (indented, but no bullet)
+* `unstyled` (no indentation or bullets)
+
+Here is an unordered lists that has square markers:
+
+====
+[square]
+* Unordered list item 1
+* Unordered list item 2
+* Unordered list item 3
+====
+
+Once the list style is set, that style is used for all nested lists until it is set again. The inherited style can be set or reset at any level.
+
+====
+[square]
+* Unordered list item 1
+[circle]
+** List item 1.1
+** List item 1.2
+[disc]
+*** List item 1.2.1
+* Unordered list item 2
+* Unordered list item 3
+====

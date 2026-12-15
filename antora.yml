@@ -6,4 +6,6 @@ asciidoc:
     source-language: asciidoc@
     table-caption: false
 nav:
-- modulest/ROOT/nav.adoc
+- modulest/doc-attr/doc-attr-nav.adoc 
+- modules/lists/list-nav.adoc 
+- modules/xref/xref-nav.adoc 

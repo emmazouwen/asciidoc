@@ -1,0 +1,98 @@
+= Ordered Lists
+
+== Basic ordered list
+
+To number the items in a list, you can instinctly prefix each item with a number, like the example below. If you number the ordered list explicitly, you have to manually keep the list numerals sequential. Otherwise, you will get a warning.
+
+====
+1. step 1
+2. step 2
+3. step 3
+====
+
+However, the AsciiDoc processor will insert the numbers for you if you omit them:
+
+====
+. step 1
+. step 2
+. step 3
+====
+
+Using explicit numbering is one way to adjust the numbering offset of a list. For instance, you can type:
+
+====
+4. step 4
+5. step 5
+6. step 6
+====
+
+There is also a simpler way to accomplish the same result without the manual effort. You can use the `start` attribute on the list to define the number at which you want the numerals to start.
+
+====
+[start=4]
+. step 4
+. step 5
+. step 6
+====
+
+To present list items in reverse order, add the `reversed` option:
+
+====
+[%reversed]
+. step 6
+. step 5
+. step 4
+====
+
+== Nested ordered list
+
+You create a nested item by using one or more dots in front of each the item.
+
+====
+. step 1
+.. step 1a
+.. step 1b
+. step 2
+.. step 2a
+. step 3
+====
+
+You can mix and match the three list types: ordered, unordered, and description, within a single hybrid list.
+
+====
+. step 1
+* unordered list item 1
+* unordered list item 2
+. step 2
+* unordered list item 1
+* unordered list item 2
+====
+
+== Number styles
+
+For ordered lists, AsciiDoc supports the numeration styles such as lowergreek and decimal-leading-zero. The full list of numeration styles that can be applied to an ordered list are as follows:
+
+* arabic
+* decimal
+* loweralpha
+* upperalpha
+* lowerroman
+* upperroman
+* lowergreek
+
+You can override the number scheme for any level by setting its style (the first positional entry in a block attribute list). You can also set the starting number using the start attribute:
+
+====
+[lowerroman,start=5]
+. Five
+. Six
+[loweralpha]
+.. a
+.. b
+.. c
+. Seven
+====
+
+== Escape the list marker
+
+If you have paragraph text that begins with a list marker, but you don’t intend it to be a list item, you need to escape that marker by using the attribute reference to disrupt the pattern.
