@@ -1,11 +1,11 @@
 name: asciidoc
 title: AsciiDoc
-version: 1.0
+version: '1.0'
 asciidoc:
   attributes:
     source-language: asciidoc@
     table-caption: false
 nav:
-- modulest/doc-attr/doc-attr-nav.adoc 
+- modules/doc-attr/doc-attr-nav.adoc 
 - modules/lists/list-nav.adoc 
 - modules/xref/xref-nav.adoc 

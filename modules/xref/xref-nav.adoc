@@ -1,1 +1,1 @@
-* xref:sref.adoc[]
+* xref:xref.adoc[]
