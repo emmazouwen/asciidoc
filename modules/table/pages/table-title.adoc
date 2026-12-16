@@ -6,7 +6,7 @@ A table can have an optional title (i.e., table caption). To add a title to a ta
 
 ----
 .Table Title
-[col="1,1"]
+[cols="1,1"]
 |===
 |table header 1 |table header 2
 
@@ -45,7 +45,7 @@ When using `caption`, assign it the exact value you want displayed (including tr
 ----
 [caption="Table A. "]
 .Table title
-[col="1,1"]
+[cols="1,1"]
 |===
 |table header 1 |table header 2
 | Cell 1, Row 1
@@ -59,7 +59,7 @@ When using `caption`, assign it the exact value you want displayed (including tr
 |===
 ----
 
-If you create any subsequent tables in your document and don’t set caption on them, the title labels will revert to the value assigned to `table-caption`.
+If you create any subsequent tables in your document and don't set caption on them, the title labels will revert to the value assigned to `table-caption`.
 
 == Turn off the table label
 
@@ -81,7 +81,7 @@ To remove the label on an individual table, assign an empty value to the `captio
 ----
 [caption=]
 .Table title
-[col="1,1"]
+[cols="1,1"]
 |===
 |table header 1 |table header 2
 | Cell 1, Row 1

@@ -83,16 +83,16 @@ To use AsciiDoc block elements, such as delimited source blocks and lists, in a 
 
 |
 [source, python]
-----
+    ----
 import os
 print (os.getcwd())
-----
+    ----
 |
 [source, python]
-----
+    -------
 import os
 print (os.getcwd())
-----
+    ----
 |===
 ----
 

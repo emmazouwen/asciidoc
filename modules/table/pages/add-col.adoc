@@ -1,6 +1,6 @@
 = Add Columns to a Table
 
-The numbers of columns in a table is specified by the `col` attribute or by the number of cells found in the first non-empty line after the opening table dlimiter (`|===`). 
+The numbers of columns in a table is specified by the `cols` attribute or by the number of cells found in the first non-empty line after the opening table dlimiter (`|===`). 
 
 == Specify the number of columns with the cols attribute
 
@@ -9,7 +9,7 @@ The cols attribute is set in the attribute list on a table block. It accepts a c
 A column specifier is commonly represented by a number, but in some cases, can be represented by a sumbol or letter.
 
 ----
-[col="1,1,1,1"]
+[cols="1,1,1,1"]
 ----
 
 When the specifier is a number, it represents the width of the column in proportion to the other columns in the table. For example, a column specifier of `1` represents a column that is one unit wide, while a column specifier of `2` represents a column that is two units wide. 
@@ -22,9 +22,9 @@ A column multiplier allows you to apply the same column width, horizontal alignm
 
 A multiplier consists of an interger and an asterisl. The integer represents the number of consecutive columns to be added to the table. The asterisk is called the multiplier operator and is placed directly after the integer. The operator tells the converte to interpret the integer as part of a column multiplier instad of a column specifier.
 
-For example, `[col="5,5,5"]` can be written as `[col="3*"]`.
+For example, `[cols="5,5,5"]` can be written as `[cols="3*"]`.
 
-You can use a multiplier win a comma-separated list with column specifiers. For example, `[col="3*,2"]`.\
+You can use a multiplier win a comma-separated list with column specifiers. For example, `[cols="3*,2"]`.\
 
 == Specify the number of columns using the first row
 

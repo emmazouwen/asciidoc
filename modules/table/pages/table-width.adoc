@@ -1,0 +1,50 @@
+= Table Width
+:table-caption: Example 
+
+By default, a table spans the width of the content area. 
+
+== Fixed table width
+
+To set a fixed width for a table, use the `width` attribute and specify an integer percentage. The `%` sign is optional.
+
+.Set table width to 75%
+----
+[width=75]
+|===
+|Column 1 |Column 2 |Column 3
+|===
+----
+
+== Autowidth
+
+Alternately, you can make the width fit the content by setting the autowidth option. The columns inherit this setting, so individual columns will also be sized according to the content.
+
+.Set table to use autowidth
+----
+[%autowidth]
+|===
+|Column 1 |Column 2 |Column 3
+|===
+----
+
+If you want each column to have an automatic width, but want the table to span the width of the content area, add the stretch role to the table. (Alternatively, you can set the width attribute to 100%.)
+
+.Full-width table with autowidth columns
+----
+[.stretch, %autowidth]
+|===
+|Column 1 |Column 2 |Column 3
+|===
+----
+
+== Mix fixed and autowidth columns
+
+If you want to apply autowidth only to certain columns, use the special value ~ as the width of the column. In this case, width values are assumed to be a percentage value (i.e., 100-based).
+
+.Table with fixed and autowidth columns
+----
+[cols="25h, ~, ~"]
+|===
+|Column 1 |Column 2 |Column 3
+|===
+----

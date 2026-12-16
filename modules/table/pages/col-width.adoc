@@ -7,7 +7,7 @@ The width of a column is assigned by its column specifier. The value of a column
 When the column specifier is an integer, it represents the width of the column in proportion to the other columns in the table. For example, a column specifier of `1` represents a column that is one unit wide, while a column specifier of `2` represents a column that is two units wide.
 
 ----
-[col="2,1,3"]
+[cols="2,1,3"]
 ----
 
 == Change column widths using percentages
@@ -15,7 +15,7 @@ When the column specifier is an integer, it represents the width of the column i
 When the column specifier is a percentage, it represents the width of the column as a percentage of the total width of the table. For example, a column specifier of `25%` represents a column that is 25% of the total width of the table, while a column specifier of `75%` represents a column that is 75% of the total width of the table.  
 
 ----
-[col="25%,50%,25%"]
+[cols="25%,50%,25%"]
 ----
 
 When assigning percentages to cols, you don't have to include the percent sign (%). For instance, both `[cols="15%,30%,55%"]` and `[cols="15,30,55"]` are valid.

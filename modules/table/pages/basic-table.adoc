@@ -13,19 +13,19 @@ Assign the cols attribute a list of column specifiers. A column specifier repres
 
 .Example 1.Set up a table with two columns
 ----
-[col="1,1"] 
+[cols="1,1"] 
 |===
 ----
 
-. On a new line, create an attribute list. Set the `col` attribute, follwoed by an equals sign. When each column specifier is the same number, in this case the integer 1, all of the columns' widths will be identical. 
-. Assign a list of comma-separated column specifiers to the `col` attribute. Each column specifier represents a column in the table.
+. On a new line, create an attribute list. Set the `cols` attribute, followed by an equals sign. When each column specifier is the same number, in this case the integer 1, all of the columns' widths will be identical. 
+. Assign a list of comma-separated column specifiers to the `cols` attribute. Each column specifier represents a column in the table.
 . On the line following the attribute list, create a table block. Start the table block with a vertical line containing three equals signs (`|===`).
 
 Next, let's add three rows to the table. Each row has the same number of cells. Since the table in Example 2 has two columns, each row will contain two cells. A cell starts with a vertical bar (`|`).
 
 .Example 2. Add three rows to the table
 ----
-[col="1,1"]
+[cols="1,1"]
 |===
 | Cell 1, Row 1 
 | Cell 2, Row 1
@@ -45,7 +45,7 @@ Next, let's add three rows to the table. Each row has the same number of cells. 
 
 The table will be rendered as follows:
 
-[col="1,1"]
+[cols="1,1"]
 |===
 | Cell 1, Row 1 
 | Cell 2, Row 1
@@ -62,7 +62,7 @@ The table will be rendered as follows:
 To add a header row to the table, you need to designate the first row as the header row by entering all of the first row's cells on the line directly after the opening table block. 
 
 ----
-[col="1,1"]
+[cols="1,1"]
 |===
 |Cell 1, header row |cell 2, header row
 
