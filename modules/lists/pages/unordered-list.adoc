@@ -1,43 +1,42 @@
-
 = Unordered Lists
 
 == Basic unordered list
 
 Each unordered list item is marked using an asterisk (`*`) or a hyphen (`-`).
 
-====
+----
 * Unordered list item 1
 * Unordered list item 2
 * Unordered list item 3
-====
+----
 
-====
+----
 - Unordered list item 1
 - Unordered list item 2
 - Unordered list item 3
-====
+----
 
 You can add a title to a list by prefixing the title with a period (`.`).
 
-====
+----
 .Unordered List Item Title
 * Unordered list item 1
 * Unordered list item 2
 * Unordered list item 3
-====
+----
 
 === Nested unordered list
 
 To nest an item, just add another asterisk (`*`) or hyphen (`-`).
 
-====
+----
 * Unordered list item 1
 ** List item 1.1
 ** List item 1.2
 *** List item 1.2.1
 * Unordered list item 2
 * Unordered list item 3
-====
+----
 
 == Markers
 
@@ -57,16 +56,16 @@ The unordered list marker can be set using any of the following block styles:
 
 Here is an unordered lists that has square markers:
 
-====
+----
 [square]
 * Unordered list item 1
 * Unordered list item 2
 * Unordered list item 3
-====
+----
 
 Once the list style is set, that style is used for all nested lists until it is set again. The inherited style can be set or reset at any level.
 
-====
+----
 [square]
 * Unordered list item 1
 [circle]
@@ -76,4 +75,4 @@ Once the list style is set, that style is used for all nested lists until it is 
 *** List item 1.2.1
 * Unordered list item 2
 * Unordered list item 3
-====
+----
