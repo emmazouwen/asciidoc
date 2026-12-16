@@ -1,0 +1,96 @@
+= Add and Customize a Table Title
+
+== Add a title to a table
+
+A table can have an optional title (i.e., table caption). To add a title to a table, use the block title syntax.
+
+----
+.Table Title
+[col="1,1"]
+|===
+|table header 1 |table header 2
+
+| Cell 1, Row 1
+| Cell 2, Row 1
+
+| Cell 1, Row 2
+| Cell 2, Row 2
+
+| Cell 1, Row 3
+| Cell 2, Row 3
+|===
+----
+
+== Customize the table label
+
+When you add a title to a table, the processor automatically prefixes it with the label `_Table <n>_`, where _<n>_ is the 1-based index of all of the titled tables in the document. This label can be modified at the document level or per table. It can also be disabled.
+
+=== Modify the label at the document level
+
+You can change the label for all titled tables using the document attribute `table-caption`. In the document header, set the `table-caption` attribute to the desired label. 
+
+----
+= Document Title
+:table-caption: Data Set
+----
+
+This prefixes each table title in this document with `Data Set <n>`, where _<n>_ is the 1-based index of all of the titled tables in the document.
+
+=== Modify the label for a specific table
+
+You can customize the label on an individual table by setting the `caption` attribute.
+
+When using `caption`, assign it the exact value you want displayed (including trailing spaces). Labels assigned using caption don’t get an automatically incremented number and only apply to the table they are set on.
+
+----
+[caption="Table A. "]
+.Table title
+[col="1,1"]
+|===
+|table header 1 |table header 2
+| Cell 1, Row 1
+| Cell 2, Row 1
+
+| Cell 1, Row 2
+| Cell 2, Row 2
+
+| Cell 1, Row 3
+| Cell 2, Row 3
+|===
+----
+
+If you create any subsequent tables in your document and don’t set caption on them, the title labels will revert to the value assigned to `table-caption`.
+
+== Turn off the table label
+
+You can disable the title label at the document level or for a specific table.
+
+=== Disable the label at the document level
+
+You can disable the label for all titled tables using the document attribute `table-caption!`. In the document header, set the `table-caption!` attribute.
+
+----
+= Document Title
+:table-caption!:
+----
+
+=== Disable the label for a specific table
+
+To remove the label on an individual table, assign an empty value to the `caption` attribute.
+
+----
+[caption=]
+.Table title
+[col="1,1"]
+|===
+|table header 1 |table header 2
+| Cell 1, Row 1
+| Cell 2, Row 1
+
+| Cell 1, Row 2
+| Cell 2, Row 2
+
+| Cell 1, Row 3
+| Cell 2, Row 3
+|===
+----

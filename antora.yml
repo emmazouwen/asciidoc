@@ -8,4 +8,5 @@ asciidoc:
 nav:
 - modules/doc-attr/doc-attr-nav.adoc 
 - modules/lists/list-nav.adoc 
-- modules/xref/xref-nav.adoc 
+- modules/xref/xref-nav.adoc
+- modules/table/table-nav.adoc 

@@ -18,6 +18,14 @@ However, the AsciiDoc processor will insert the numbers for you if you omit them
 . step 3
 ----
 
+It will be rendered as follows:
+
+====
+. step 1
+. step 2
+. step 3
+====
+
 Using explicit numbering is one way to adjust the numbering offset of a list. For instance, you can type:
 
 ----
@@ -56,6 +64,16 @@ You create a nested item by using one or more dots in front of each the item.
 .. step 2a
 . step 3
 ----
+It will be rendered as follows:
+
+====
+. step 1
+.. step 1a
+.. step 1b
+. step 2
+.. step 2a
+. step 3
+====
 
 You can mix and match the three list types: ordered, unordered, and description, within a single hybrid list.
 
@@ -92,6 +110,19 @@ You can override the number scheme for any level by setting its style (the first
 .. c
 . Seven
 ----
+
+It will be rendered as follows:
+
+====
+[lowerroman,start=5]
+. Five
+. Six
+[loweralpha]
+.. a
+.. b
+.. c
+. Seven
+====
 
 == Escape the list marker
 

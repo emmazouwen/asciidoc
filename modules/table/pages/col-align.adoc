@@ -1,0 +1,91 @@
+= Align Content by Column
+
+The alignment operators allow you to horizontally and vertically align a column's content. They're applied to a column specifier and assigned to the cols attribute.
+
+== Horizontal alignment operators
+
+Content can be horizontally aligned to the left or right side of the column as well as the center of the column. 
+
+The horizontal alignment operators are:
+
+[cols="40, 60"]
+|===
+|Alignment Operator |Description 
+
+|Flush left operator (<)
+|Aligns the content to the left side of the column. This is the default horizontal alignment.
+
+|Flush right operator (>)
+|Aligns the content to the right side of the column.
+
+|Center operator (^)
+|Aligns the content to the center of the column.
+|===
+
+A horizontal alignment operator is entered in front a vertical alignment operator (if present) and in front of a column's width (if present). If the number of columns is assigned using a multiplier (`<n>*``), the horizontal alignment operator is placed directly after the multiplier operator (*).
+
+* `[cols="<3,>1,^2"]` aligns the first column to the left, the second column to the right, and the third column to the center.
+* `[cols="3*<,>1,^2"]` aligns the first three columns to the left, the fourth column to the right, and the fifth column to the center.
+* `[cols="<,>"]`. When a column width isn't specified, a horizontal alignment operator can represent both the column and the column content's alignment.
+
+----
+[cols=">3, 5"]
+|===
+|This content is aligned to the right side of the column.
+|There isn't a horizontal alignment operator on this column's specifier, so the column falls back to the default horizontal alignment.
+Content is left-aligned by default.
+|===
+----
+
+The table is rendered as follows:
+
+[cols=">3, 5"]
+|===
+|This content is aligned to the right side of the column.
+|There isn't a horizontal alignment operator on this column's specifier, so the column falls back to the default horizontal alignment.
+Content is left-aligned by default.
+|===
+
+== Vertical alignment operators
+
+Content can be vertically aligned to the top or bottom of a column's cells as well as the center of a column. Vertical alignment operators always begin with a dot (.).
+
+The horizontal alignment operators are:
+
+[cols="40, 60"]
+|===
+|Alignment Operator |Description 
+
+|Flush top operator (.<)
+|Aligns the content to the top of the column. This is the default vertical alignment.
+
+|Flush bottom operator (.>)
+|Aligns the content to the bottom of the column.
+
+|Center operator (.^)
+|Aligns the content to the center of the column vertically.
+|===
+
+A vertical alignment operator is entered directly after a horizontal alignment operator (if present) and before a column's width (if present). If the number of columns is assigned using a multiplier (`<n>*``), the vertical alignment operator is placed directly after the horizontal alignment operator (if present). Otherwise, it's placed directly after the multiplier operator (*).
+
+* `[cols="2,.^1"]` A vertical alignment operator is placed in front of the column width.
+* `[cols=">.^1,2"]` The vertical alignment operator is placed after the horizontal alignment operator but before the column width.
+* `[cols=".^,.>"]` When a column width doesn't need to be specified, a vertical alignment operator can represent both the column and the column content's alignment.
+* `[cols="3*.>"]` The vertical alignment operator is placed directly after a multiplier unless there is a horizontal alignment operator. Then it's placed after the horizontal alignment operator, (e.g., `[cols="3*^.>"]`)
+
+.Example: Vertical and horizontal alignment
+----
+[cols=">.>3, .^5"]
+|===
+|This content is aligned to the right side of the column and to the bottom of the cell.
+|This content is aligned to the left side of the column and to the center of the cell.
+|===
+----
+
+Ths table is rendered as follows:
+
+[cols=">.>3, .^5"]
+|===
+|This content is aligned to the right side of the column and to the bottom of the cell.
+|This content is aligned to the left side of the column and to the center of the cell.
+|===
