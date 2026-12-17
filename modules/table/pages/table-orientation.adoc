@@ -1,0 +1,55 @@
+= Table Orientation
+
+== Landscape
+
+A table can be displayed in landscape using the `rotate` option.
+
+----
+[%rotate]
+|===
+|Header 1 |Header 2
+
+|A1
+|B1
+
+|A2
+|B2
+
+|A3
+|B3
+|===
+----
+
+Result:
+
+[%rotate]
+|===
+|Header 1 |Header 2
+
+|A1
+|B1
+
+|A2
+|B2
+
+|A3
+|B3
+|===
+
+A table can also be displayed in landscape using the `orientation` attribute.
+
+----
+[orientation=landscape]
+|===
+|Header 1 |Header 2
+
+|A1
+|B1
+
+|A2
+|B2
+
+|A3
+|B3
+|===
+----

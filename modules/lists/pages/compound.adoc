@@ -1,0 +1,179 @@
+= Compound List Items
+
+A compound list item is a list item that has blocks attached to it, including paragraphs, which follow the (optionally empty) principal text. The page explains how to attach a block to a list item in an ancestor list.
+
+NOTE: In additional to unordered and ordered lists, callout and description lists also support compound list items. On this page, the term list item refers to any list item in an unordered, ordered, callout, and description list. For a description list, it refers specifically to the description of the list item (not the list item term).
+
+== Multi-line principal text
+
+As with regular paragraph text, the principal text in a list item can span any number of lines as long as those lines are contiguous (i.e., adjacent with no empty lines). Multiple lines are combined into a single paragraph and wrap as regular paragraph text. This behavior holds even if the lines are indented, as shown in the third bullet in this example:
+
+----
+* The document header in AsciiDoc is optional.
+If present, it must start with a document title.
+
+* Optional author and revision information lines
+immediately follow the document title.
+
+* The document header must be separated from
+  the remainder of the document by one or more
+  empty lines and it cannot contain empty lines.
+----
+
+* The document header in AsciiDoc is optional.
+If present, it must start with a document title.
+
+* Optional author and revision information lines
+immediately follow the document title.
+
+* The document header must be separated from
+  the remainder of the document by one or more
+  empty lines and it cannot contain empty lines.
+
+== Attach blocks using a list continuation
+
+In addition to the principal text, a list item may contain block elements, including paragraphs, delimited blocks, and block macros. To add block elements to a list item, you must “attach” them (in a series) using a list continuation. 
+
+A list continuation is a `+` symbol on a line by itself, immediately adjacent to the block being attached. The attached block must be left-aligned, just like all blocks in AsciiDoc.
+
+NOTE: A `+` at the end of a line, rather than on a line by itself, is not a list continuation. Instead, it creates a hard line break.
+
+Here is an example of a list item that uses a list continuation:
+
+----
+* The header in AsciiDoc must start with a document title.
++
+The header is optional.
+----
+
+* The header in AsciiDoc must start with a document title.
++
+The header is optional.
+
+Using a list continuation, you can attach any number of block elements to a list item. Unless the block is inside a delimited block which itself has been attached, each block must be preceded by a list continuation to form a chain of blocks.
+
+--------
+* The header in AsciiDoc must start with a document title.
++
+----
+= Document Title
+----
++
+Keep in mind that the header is optional.
+
+* Optional author and revision information lines immediately follow the document title.
++
+----
+= Document Title
+Doc Writer <doc.writer@asciidoc.org>
+v1.0, 2022-01-01
+----
+--------
+
+If you are attaching more than one block to a list item, it is recommended you wrap the content inside an open block. That way, you only need a single list continuation line to attach the open block to the list item. 
+
+
+--------
+* The header in AsciiDoc must start with a document title.
++
+--
+Here's an example of a document title:
+
+----
+= Document Title
+----
+
+NOTE: The header is optional.
+--
+--------
+
+== Drop the principal text
+
+If the principal text of a list item is empty, the node for the principal text is dropped. This is how you can get the first block (such as a listing block) to line up with the list marker. You can make the principal text empty by using the `{empty}` attribute reference.
+
+--------
+. {empty}
++
+----
+print("one")
+----
+. {empty}
++
+----
+print("one")
+----
+--------
+
+== Attach blocks to an ancestor list
+
+Instead of attaching a block to the current list item, you may need to end that list and attach a block to its ancestor instead. There are two ways to express this composition in the AsciiDoc syntax. You can either enclose the child list in an open block, or you can use insert empty lines above the list continuation to first escape from the nesting. 
+
+=== Enclose in open block
+
+If you plan to attach blocks to a list item as a sibling of a nested list, the most robust way of creating that structure is to enclose the nested list in an open block. That way, it's clear where the nested list ends and the current list item continues.
+
+--------
+* grandparent list item
++
+--
+** parent list item
+*** child list item
+--
++
+paragraph attached to grandparent list item
+--------
+
+Rendered result:
+
+* grandparent list item
++
+--
+** parent list item
+*** child list item
+--
++
+paragraph attached to grandparent list item
+
+=== Ancestor list continuation
+
+Normally, a list continuation will attach a block to the current list item. For each empty line you add before the list continuation, the association will move up one level in the nesting. In other words, an empty line signals to the list continuation to back out of the current list by one level. As a result, the block will be attached to the current item in an ancestor list. This syntax is referred to as an ancestor list continuation.
+
+WARNING: The ancestor list continuation is a fragile syntax. Use this feature of the syntax with caution. If possible, enclose the nested list in an open block.
+
+.Example: one empty line before a list continution
+----
+* parent list item
+** child list item
+
++
+paragraph attached to parent list item
+----
+
+Result:
+
+* parent list item
+** child list item
+
++
+paragraph attached to parent list item
+
+.Example: teo empty lines before a list continuation
+----
+* grandparent list item
+** parent list item
+*** child list item
+
+
++
+paragraph attached to grandparent list item
+----
+
+Result:
+
+* grandparent list item
+** parent list item
+*** child list item
+
+
++
+paragraph attached to grandparent list item

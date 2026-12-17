@@ -1,0 +1,116 @@
+= Description Lists
+
+A description list (often abbreviated as dlist in AsciiDoc) is an association list that consists of one or more terms (or sets of terms) that each have a description. This list type is useful when you have a list of terms that you want to emphasize and describe with text or other supporting content.
+
+== Syntax
+
+A description list item marks the beginning of a description list. Each item in a description list consists of:
+
+* one or more terms, each followed by a term delimiter (typically a double colon, `::`, unless the list is nested)
+* one space or newline character
+* the description in the form of text, attached blocks, or both
+
+The first term defines which term delimiter is used for the description list. The terms for the remaining entries at that level must use the same delimiter.
+
+The valid set of term delimiters is fixed. When the term delimiter is changed, that term begins a new, nested description list (similar to how ordered and unordered lists work). The available term delimiters you can use for this purpose are as follows:
+
+* `::`
+* `:::`
+* `::::`
+* `;;`
+
+== Basic description list
+
+Here's an example of a description list that identifies parts of a computer:
+
+----
+CPU:: The brain of the computer.
+Hard drive:: Permanent storage for operating system and/or user files.
+RAM:: Temporarily stores information the CPU uses during operation.
+Keyboard:: Used to enter text or control items on the screen.
+Mouse:: Used to point to and select items on your computer screen.
+Monitor:: Displays information in visual form using text and graphics.
+----
+
+By default, the content of each item is displayed below the label when rendered. Here's a preview of how this list is rendered:
+
+CPU:: The brain of the computer.
+Hard drive:: Permanent storage for operating system and/or user files.
+RAM:: Temporarily stores information the CPU uses during operation.
+Keyboard:: Used to enter text or control items on the screen.
+Mouse:: Used to point to and select items on your computer screen.
+Monitor:: Displays information in visual form using text and graphics.
+
+== Mix lists
+
+The content of a description list can be any AsciiDoc element. For instance, we could split up a grocery list by aisle, using description list terms for the aisle names.
+
+
+----
+Dairy::
+* Milk
+* Eggs
+Bakery::
+* Bread
+Produce::
+* Bananas
+----
+
+Result:
+
+Dairy::
+* Milk
+* Eggs
+Bakery::
+* Bread
+Produce::
+* Bananas
+
+== Nexted description list
+
+You can mix and match the three list types within a single hybrid list. 
+
+Here's a list that mixes description, ordered, and unordered lists. Notice how the term delimiter is changed from `::` to `:::` to create a nested description list.
+
+----
+Operating Systems::
+  Linux:::
+    . Fedora
+      * Desktop
+    . Ubuntu
+      * Desktop
+      * Server
+  BSD:::
+    . FreeBSD
+    . NetBSD
+
+Cloud Providers::
+  PaaS:::
+    . OpenShift
+    . CloudBees
+  IaaS:::
+    . Amazon EC2
+    . Rackspace
+----
+
+Here is how the list is rendered:
+
+Operating Systems::
+  Linux:::
+    . Fedora
+      * Desktop
+    . Ubuntu
+      * Desktop
+      * Server
+  BSD:::
+    . FreeBSD
+    . NetBSD
+
+Cloud Providers::
+  PaaS:::
+    . OpenShift
+    . CloudBees
+  IaaS:::
+    . Amazon EC2
+    . Rackspace
+

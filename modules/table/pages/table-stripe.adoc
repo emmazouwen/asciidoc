@@ -1,0 +1,59 @@
+= Table Striping
+
+You can add zebra-striping to rows of a table. When this feature is enabled, the specified rows are shaded using a background color to create a zebra striping effect.
+
+== Striping attributes
+
+Which rows are strped is controlled using the `stripes` attribute on the table. The stripes attribute defaults to the value none, which means rows are not striped by default. The default can be changed by setting the `table-stripes` document attribute. You can override the default value by setting the stripes attribute on the table.
+
+Both attributes accept the following values:
+
+* `none`. No rows are shaded. (default)
+* `even`. Even rows are shaded.
+* `odd`. Odd rows are shaded.
+* `all`. All rows are shaded.
+* `hover`. The row under the mouse cursor is shaded (HTML only)
+
+== stripes attribute
+
+In the following example, the stripes are enabled for even rows in the table body.
+
+----
+[cols="1,1", stripes=even]
+|===
+|column 1 header | column 2 header
+
+|A1
+|B1
+
+|A2
+|B2
+
+|A3
+|B3
+|===
+----
+
+Result:
+
+|===
+|column 1 header | column 2 header
+
+|A1
+|B1
+
+|A2
+|B2
+
+|A3
+|B3
+|===
+
+== table-stripes attribute
+
+If you want to apply stripes to all tables in the document, set the `table-stripes` attribute in the document header. You can still override this setting per table.
+
+----
+= Document Title
+:table-stripes: even
+----

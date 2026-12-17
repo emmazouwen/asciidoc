@@ -1,2 +1,6 @@
+.Lists
 * xref:unordered-list.adoc[]
 * xref:ordered-list.adoc[]
+* xref:description-list.adoc[]
+* xref:separate-lists.adoc[] 
+* xref:compound.adoc[] 

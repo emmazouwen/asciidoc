@@ -1,0 +1,72 @@
+= Separate Lists
+
+In AsciiDoc, lists items have natural affinity towards one another. If adjacent lines start with the same list marker, they are joined together into the same list, even if separated by empty lines. If the adjacent line starts with a different list marker, even if offset by empty lines, it will be placed into a nested list.
+
+These rules make it easier to keep list items together in a single list. However, they can present a challenge if what you want is to create separate lists. This page describes how to separate lists.
+
+== Separate lists by a line comment
+
+To force lists apart, you can insert a line comment (`//`) surrounded by empty lines on either side between the twl lists.
+
+----
+
+* Apples
+* Oranges
+
+//
+
+. Walnuts
+. Almonds
+----
+
+Without the line comment, the above two lists will be rendered as:
+
+* Apples
+* Oranges
+
+
+. Walnuts
+. Almonds
+
+== Separate lists by a block attribute line
+
+Another way to start a new list is to place a block attribute line (even an empty one) above the second list, offset by an empty line.
+
+Here's an example that shows where to place the block attribute line to separate unordered and ordered lists that are adjacent.
+
+----
+* Apples
+* Oranges
+
+[]
+. Wash
+. Slice
+----
+
+The preceding empty line is important. If that were not present, the ordered list would still be nested inside the ordered list as follows.
+
+* Apples
+* Oranges
+[]
+. Wash
+. Slice
+
+If the second list requires block attributes, you can add them to the block attribute line.
+
+----
+* Apples
+* Oranges
+
+[start=4]
+. Wash
+. Slice
+----
+
+The mixed lists are rendered as follows:
+
+* Apples
+* Oranges
+
+[start=4]
+. Wash
+. Slice

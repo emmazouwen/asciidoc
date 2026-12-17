@@ -1,0 +1,89 @@
+= Admonitions
+:icons: font
+
+This page introduces you to admonition types AsciiDoc provides, how to add admonitions to your document, and how to enhance them using icons or emoji.
+
+== Admonition types
+
+The rendered style of an admonition is determined by the assigned type (i.e., name). The AsciiDoc language provides five admonition types represented by the following labels:
+
+* `NOTE`
+* `TIP`
+* `IMPORTANT`
+* `CAUTION`
+* `WARNING`
+
+== Admonition syntax
+
+When you want to call attention to a single paragraph, start the first line of the paragraph with the label you want to use. The label must be uppercase and followed by a colon (:).
+
+.Example: Admonition paragraph syntax
+----
+WARNING: Wolpertingers are known to nest in server racks.
+Enter at your own risk.
+----
+
+Result:
+
+WARNING: Wolpertingers are known to nest in server racks.
+Enter at your own risk.
+
+When you want to apply an admonition to compound content, set the label as a style attribute on a block. As seen in the next example, admonition lables are commonly set on example blocks. The label must be uppercase when set as an attribute on a block.
+
+.Example: Admonition block syntax
+----
+[IMPORTANT]
+.Feeding the Werewolves
+====
+While werewolves are hardy community members, keep in mind the following dietary concerns:
+
+. They are allergic to cinnamon.
+. More than two glasses of orange juice in 24 hours makes them howl in harmony with alarms and sirens.
+. Celery makes them sad.
+====
+----
+
+Result:
+
+[IMPORTANT]
+.Feeding the Werewolves
+====
+While werewolves are hardy community members, keep in mind the following dietary concerns:
+
+. They are allergic to cinnamon.
+. More than two glasses of orange juice in 24 hours makes them howl in harmony with alarms and sirens.
+. Celery makes them sad.
+====
+
+== Enable admonition icons
+
+In the examples above, the admonition is rendered in a callout box with the style label in the gutter. You can replace the textual labels with font icons by setting the `icons` attribute on the document and assigning it the value `font`.
+
+.Example: Admonition paragraph with icons set
+----
+= Document Title
+:icons: font
+
+WARNING: Wolpertingers are known to nest in server racks.
+Enter at your own risk.
+----
+
+== Use emoji for admonition icons
+
+If the icons attribute is not set on the document, the admonition label is shown as text (e.g., CAUTION).
+
+Instead of a word, you can assign a Unicode glyph to this attribute:
+
+----
+:tip-caption: 💡
+
+[TIP]
+It's possible to use Unicode glyphs as admonition icons.
+----
+
+Result:
+
+:tip-caption: 💡
+
+[TIP]
+It's possible to use Unicode glyphs as admonition icons.

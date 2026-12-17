@@ -1,0 +1,80 @@
+= Text Formatting and Punctuation
+
+This page covers the formatting marks that AsciiDoc provides and the rules for applying and customizing them.
+
+== Inline text and punctution styles
+
+AsciiDoc provides six inline text styles and one punctuation style that are applied solely with formatting marks.
+
+[cols="2, 4, 3a, 3a"]
+|===
+|Style |Syntax |Example |Mixed Usage
+
+|Bold
+|You can mark a word or phrase as bold by enclosing it in a single pair of asterisks (e.g., *word*) (constrained). You can mark bounded characters (i.e., characters within a word) as bold by enclosing them in a pair of double asterisks (e.g., char**act**ers) (unconstrained).
+|
+----
+A bold *word*, and a bold *phrase of text*.
+
+Bold c**hara**cter**s** within a word.
+----
+|
+You can add multiple emphasis styles to bold text as long as the syntax is placed in the correct order.
+----
+`*_monospace bold italic phrase_*` & ``**__char__**``acter``**__s__**``
+----
+
+
+|Italic
+|You can emphasize (aka italicize) a word or phrase by enclosing it in a single pair of underscores (e.g., _word_) (constrained). You can emphasize bounded characters (i.e., characters within a word) by enclosing them in a pair of double underscores (e.g., char__act__ers) (unconstrained).
+|
+----
+An italic _word_, and an italic _phrase of text_.
+
+Italic c__hara__cter__s__ within a word.
+----
+|Dito
+
+|Monospace
+|Enclose a span of text in a single pair of backticks (`).
+|
+----
+The vial's label read: `E=mc^2^`; the `E` represents _energy_
+----
+|
+----
+`*_monospaced bold italic_*`
+----
+
+|Liternal Monospace
+|To make a true literal codespan in AsciiDoc, you must enclose the monospaced text in a passthrough. Rather than using a single pair of backtick characters, you'll use the combination of the backtick and plus characters, where the plus characters fall on the inside of the backtick characters (e.g., `+text+`).
+|
+----
+You can reference the value of a document attribute using
+the syntax `+{name}+`, where `name` is the attribute name.
+----
+|NA
+
+|Text Span
+|When text is enclosed in a pair of single or double hash symbols (#) and has at least one role, the role(s) will be applied to that text without adding any other implicit formatting.
+|
+----
+The text [.underline]#underline me# is underlined.
+----
+====
+The text [.underline]#underline me# is underlined.
+====
+|NA
+
+|Highlighy
+|When text is enclosed in a pair of single or double hash symbols (#), and no role is assigned to it, the text will be rendered as highlighted (aka marked) text for notation purposes.
+|
+----
+Mark my words, #automation is essential#.
+----
+
+====
+Mark my words, #automation is essential#.
+====
+|NA
+|===

@@ -5,3 +5,7 @@
 ** xref:col-width.adoc[Adjust Column Widths]
 ** xref:col-align.adoc[Align Content by Column]
 ** xref:col-format.adoc[Format Content by Column]
+* xref:table-width.adoc[]
+* xref:table-borders.adoc[]
+* xref:table-stripe.adoc[] 
+* xref:table-orientation.adoc[] 
