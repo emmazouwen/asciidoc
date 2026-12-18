@@ -19,7 +19,7 @@ Both attributes accept the following values:
 In the following example, the stripes are enabled for even rows in the table body.
 
 ----
-[cols="1,1", stripes=even]
+[cols="1,1",stripes=even]
 |===
 |column 1 header | column 2 header
 

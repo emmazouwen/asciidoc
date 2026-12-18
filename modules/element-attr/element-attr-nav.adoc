@@ -1,2 +1,4 @@
 .Element Attributes
 * xref:id.adoc[]
+* xref:role.adoc[] 
+* xref:options.adoc[] 
